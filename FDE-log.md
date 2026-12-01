@@ -1,6 +1,6 @@
 # FDE Log · Roadmap 30 ngày
 
-Theo `ROADMAP.md`. Nhật ký cũ (70 ngày, format cũ) lưu tại `FDE-log-cu.md`.
+Theo `ROADMAP.md`. Nhật ký cũ nằm trong lịch sử git (commit `4727a55`).
 
 **Tiến độ:** 0/30 ngày
 
@@ -28,7 +28,22 @@ Ví dụ:
 Ticket: "{ticket}"
 ```
 
-**Input test:** 10 ticket trong `ROADMAP.md` (Ngày 1), chạy mỗi ticket một chat mới.
+**Lỗi thường gặp của prompt sai:** không có schema nên output lẫn văn xuôi; "khẩn" không được định nghĩa.
+
+**Input test** (mỗi ticket chạy trong một chat mới):
+
+| # | Ticket | Nhãn đúng |
+|---|--------|-----------|
+| 1 | Đặt hàng rồi mà app báo lỗi, tiền vẫn bị trừ | billing, true |
+| 2 | Đơn chưa tới, mà hôm qua shop nói đã giao (bẫy) | shipping, true |
+| 3 | Nút thanh toán không bấm được | bug, true |
+| 4 | cho hỏi phí ship về Đà Nẵng bao nhiêu | shipping, false |
+| 5 | Tôi muốn hủy đơn | other, false |
+| 6 | app hay bị đơ, lúc nào cũng vậy | bug, false |
+| 7 | Tài khoản bị khóa, không đăng nhập được, gấp quá | other, true |
+| 8 | Mã giảm giá không dùng được | billing, false |
+| 9 | Hàng bị hư, muốn đổi trả | shipping, false |
+| 10 | Cảm ơn shop, hàng rất ổn | other, false |
 
 **Đạt khi:** JSON hợp lệ ≥ 9/10, category ≥ 9/10, urgent ≥ 9/10.
 
